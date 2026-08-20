@@ -37,6 +37,22 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+def service_index() -> dict[str, object]:
+    """Give humans and deployment previews a useful service landing response."""
+    return {
+        "service": "AgentCart Commerce Gateway",
+        "status": "online",
+        "version": app.version,
+        "mode": "razorpay_test" if settings.razorpay_configured else "demo",
+        "product": "https://agentcart-razorpay.vercel.app",
+        "documentation": "/docs",
+        "health": "/health",
+        "agent_manifest": "/.well-known/agent-commerce",
+        "message": "Policy-gated AI commerce for Razorpay merchants.",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "healthy", "provider": "razorpay_test" if settings.razorpay_configured else "demo"}
