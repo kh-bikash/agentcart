@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/assets/agentcart-logo.svg" alt="AgentCart - policy-gated AI commerce" width="620" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agentcart-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/agentcart-logo.svg" />
+    <img src="docs/assets/agentcart-logo.svg" alt="AgentCart - policy-gated AI commerce" width="620" />
+  </picture>
 </p>
 
 <p align="center">
