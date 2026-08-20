@@ -15,9 +15,7 @@
   &nbsp;·&nbsp;
   <a href="https://agentcart-api.vercel.app/docs"><strong>Interactive API</strong></a>
   &nbsp;·&nbsp;
-  <a href="output/pdf/agentcart-technical-handbook.pdf"><strong>Technical handbook</strong></a>
-  &nbsp;·&nbsp;
-  <a href="SUBMISSION.md"><strong>60-second pitch</strong></a>
+  <a href="ARCHITECTURE.md"><strong>Architecture notes</strong></a>
 </p>
 
 <p align="center">
@@ -28,7 +26,7 @@
 
 AgentCart is a policy-gated AI commerce gateway for Razorpay merchants. It turns a natural-language buyer request into a typed intent, searches an agent-readable catalog, proposes a contextual cross-sell, validates independent buyer and merchant policies, executes through a registered payment boundary, handles one permitted failure, and persists every decision as exportable evidence.
 
-The memorable transaction is deliberately simple and defensible:
+The main transaction flow demonstrates the complete system:
 
 | Buyer authorization | Base product | Contextual cross-sell | Final order | Agent revenue |
 |---:|---:|---:|---:|---:|
@@ -38,9 +36,9 @@ A scripted UPI authorization expires. AgentCart classifies the failure, reruns e
 
 > **Track 01 thesis:** agentic commerce needs a financial control plane, not an agent with a payment key.
 
-## Why Razorpay judges should care
+## Why AgentCart
 
-| Track 01 bar | AgentCart proof |
+| Capability | Implementation |
 |---|---|
 | Grow merchant revenue | A relevant cross-sell raises the canonical order from INR 5,499 to INR 6,098 without crossing authorization. |
 | Make the merchant agent-buyable | A versioned manifest, catalog, search, quote, policy, checkout, order, and audit surface is machine-readable. |
@@ -57,7 +55,7 @@ A scripted UPI authorization expires. AgentCart classifies the failure, reruns e
 4. Open **View complete trail**.
 5. Export the same durable record as a polished **PDF**, analysis-ready **CSV**, or canonical **JSON** file.
 
-The playback is paced for a presentation. Razorpay credentials create a genuine test Order. The canonical UPI failure and Card recovery are deterministic, visibly labeled payment-outcome simulation until a browser Checkout result or webhook is supplied. AgentCart never represents simulated instrument authorization as a captured payment.
+Razorpay credentials create a genuine test Order. The canonical UPI failure and Card recovery are deterministic, visibly labeled payment-outcome simulation until a browser Checkout result or webhook is supplied. AgentCart never represents simulated instrument authorization as a captured payment.
 
 ## Architecture
 
@@ -224,7 +222,7 @@ All exports are produced server-side from the same persisted session and share o
 
 | Format | Designed for | Contract |
 |---|---|---|
-| PDF | Judges, merchants, compliance review | Branded A4 report, summary, policy evidence, complete timeline, disclosure, hash, page numbers |
+| PDF | Merchants, operations, compliance review | Branded A4 report, summary, policy evidence, complete timeline, disclosure, hash, page numbers |
 | CSV | Excel, Sheets, BI, investigations | UTF-8 BOM, RFC 4180-compatible rows, stable 17-column schema, nested metadata preserved as JSON |
 | JSON | Machines, replay, integrations | Complete nested record with normalized events and integrity metadata |
 
@@ -253,7 +251,7 @@ Committed examples: [audit PDF](output/pdf/agentcart-audit-sample.pdf) and [audi
 | `POST` | `/api/policies/check` | Evaluate buyer and merchant controls |
 | `GET/PUT` | `/api/policies` | Read or update merchant autonomy policy |
 | `POST` | `/api/checkout` | Execute the typed checkout workflow |
-| `POST` | `/api/demo/start` | Start the canonical judge demonstration |
+| `POST` | `/api/demo/start` | Start the canonical commerce workflow |
 | `GET` | `/api/orders/{session_id}` | Retrieve a durable result |
 | `GET` | `/api/sessions/{session_id}/events` | Resume-capable SSE event replay |
 | `GET` | `/api/audit/{session_id}` | Audit record and integrity hash |
@@ -280,7 +278,7 @@ OpenAPI is live at [agentcart-api.vercel.app/docs](https://agentcart-api.vercel.
 | Neon PostgreSQL | Production durability | Managed TLS PostgreSQL with pooled serverless connections |
 | Razorpay Python SDK | Payment provider adapter | Genuine server-side test Order creation |
 | HMAC-SHA256 | Checkout and webhook verification | Constant-time signature verification over server-owned inputs/raw bodies |
-| ReportLab | Audit and handbook PDFs | Deterministic, server-side, paginated PDF generation |
+| ReportLab | Audit PDF exports | Deterministic, server-side, paginated PDF generation |
 | Python CSV module | Audit CSV | Standards-compatible quoting and deterministic column order |
 | Server-Sent Events | Live audit trace | Simple ordered replay with native reconnection semantics |
 | Docker Compose | Local full stack | One command starts PostgreSQL, API, and web with health dependencies |
@@ -315,7 +313,7 @@ PostgreSQL data survives container restarts in the `agentcart_postgres` volume. 
 | `RAZORPAY_WEBHOOK_SECRET` | API secret | Verifies `X-Razorpay-Signature`; separate from the API secret |
 | `NEXT_PUBLIC_API_URL` | Web public | Browser-visible AgentCart API origin |
 
-Never commit `.env`. Use Razorpay **test-mode** keys for the submission. Rotate any credential shared through screenshots, chat, logs, or recordings.
+Never commit `.env`. Use Razorpay **test-mode** keys during development. Rotate any credential shared through screenshots, chat, logs, or recordings.
 
 ## Verification
 
@@ -344,12 +342,6 @@ Generate fresh committed export examples with:
 python scripts/generate_sample_exports.py
 ```
 
-Generate the full technical handbook with:
-
-```bash
-python scripts/generate_technical_handbook.py
-```
-
 ## Repository map
 
 ```text
@@ -361,11 +353,10 @@ Agentcart/
 │       └── tests/            # Financial and evidence invariants
 ├── docs/assets/              # Custom AgentCart README identity and animation
 ├── output/
-│   ├── csv/                  # Submission-ready audit CSV
-│   └── pdf/                  # Audit sample and technical handbook
+│   ├── csv/                  # Example audit CSV
+│   └── pdf/                  # Example audit PDF
 ├── scripts/                  # Reproducible artifact generators
 ├── ARCHITECTURE.md           # Trust boundaries and design details
-├── SUBMISSION.md             # Pitch and judging flow
 └── docker-compose.yml        # Local PostgreSQL + API + web stack
 ```
 
@@ -374,14 +365,12 @@ Agentcart/
 - AgentCart exposes an internal `agentcart-internal-v1` surface. ACP, AP2, and x402 are explicit adapter seams, not unsupported compatibility claims.
 - The canonical payment failure/recovery is deterministic and labeled simulated. A real Razorpay test Order is still created when credentials exist.
 - Revenue figures outside the canonical demo workspace are illustrative dashboard data; persisted per-order attribution is exact.
-- Schema creation is automatic for the submission. A production rollout should add versioned migrations, authentication/tenant isolation, idempotent webhook storage, and background reconciliation.
+- Schema creation is automatic for this project. A production rollout should add versioned migrations, authentication/tenant isolation, idempotent webhook storage, and background reconciliation.
 - An autonomous agent cannot access arbitrary network destinations or payment secrets.
 
-## Submission documentation
+## Project documentation
 
-- [Technical handbook (PDF)](output/pdf/agentcart-technical-handbook.pdf) - architecture, lifecycle, policy rules, Razorpay security, persistence, exports, APIs, deployment, tests, troubleshooting, and presentation script.
 - [Architecture notes](ARCHITECTURE.md) - concise trust and data boundaries.
-- [Submission brief](SUBMISSION.md) - the judge-facing story and defendable claims.
 
 ---
 
