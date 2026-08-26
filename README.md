@@ -241,7 +241,7 @@ Committed examples: [audit PDF](output/pdf/agentcart-audit-sample.pdf) and [audi
 | Method | Route | Purpose |
 |---|---|---|
 | `GET` | `/` | Human-friendly service index for deployment previews |
-| `GET` | `/health` | Runtime/provider readiness |
+| `GET` | `/health` | Runtime, database, and provider readiness |
 | `GET` | `/.well-known/agent-commerce` | Versioned agent-commerce manifest |
 | `GET` | `/api/catalog` | Structured catalog with attributes and inventory |
 | `GET` | `/api/catalog/{product_id}` | Product lookup |
@@ -250,7 +250,7 @@ Committed examples: [audit PDF](output/pdf/agentcart-audit-sample.pdf) and [audi
 | `POST` | `/api/quotes` | Generate a time-bounded quote |
 | `POST` | `/api/policies/check` | Evaluate buyer and merchant controls |
 | `GET/PUT` | `/api/policies` | Read or update merchant autonomy policy |
-| `POST` | `/api/checkout` | Execute the typed checkout workflow |
+| `POST` | `/api/checkout` | Execute the exact typed cart after catalog and policy revalidation |
 | `POST` | `/api/demo/start` | Start the canonical commerce workflow |
 | `GET` | `/api/orders/{session_id}` | Retrieve a durable result |
 | `GET` | `/api/sessions/{session_id}/events` | Resume-capable SSE event replay |
@@ -306,6 +306,7 @@ PostgreSQL data survives container restarts in the `agentcart_postgres` volume. 
 
 | Variable | Scope | Purpose |
 |---|---|---|
+| `ENVIRONMENT` | API | Runtime mode; production hides destructive demo-maintenance routes |
 | `DATABASE_URL` | API | SQLAlchemy PostgreSQL connection; use the `postgresql+psycopg://` scheme |
 | `CORS_ORIGINS` | API | Comma-separated trusted web origins |
 | `RAZORPAY_KEY_ID` | API secret | Razorpay test Key ID |
@@ -329,6 +330,8 @@ pnpm build
 The backend suite covers:
 
 - spend, category, inventory, cross-sell, and merchant autonomy boundaries;
+- exact typed-cart execution, hard-constraint rejection, and contextual cross-sell enforcement;
+- database-backed health readiness and production reset-route protection;
 - full policy revalidation before recovery;
 - exactly one retry and exact INR 599 attribution;
 - PostgreSQL-compatible foreign-key ordering and cache-loss persistence;
@@ -365,6 +368,7 @@ Agentcart/
 - AgentCart exposes an internal `agentcart-internal-v1` surface. ACP, AP2, and x402 are explicit adapter seams, not unsupported compatibility claims.
 - The canonical payment failure/recovery is deterministic and labeled simulated. A real Razorpay test Order is still created when credentials exist.
 - Revenue figures outside the canonical demo workspace are illustrative dashboard data; persisted per-order attribution is exact.
+- The destructive demo reset route is available for local/test maintenance and hidden automatically on Vercel production deployments.
 - Schema creation is automatic for this project. A production rollout should add versioned migrations, authentication/tenant isolation, idempotent webhook storage, and background reconciliation.
 - An autonomous agent cannot access arbitrary network destinations or payment secrets.
 

@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from .audit_exports import audit_integrity_hash, build_audit_csv, build_audit_pdf
 from .catalog import CATALOG, get_product, search_catalog
 from .config import get_settings
-from .database import init_database
+from .database import database_readiness, init_database
 from .demo import DEMO_REQUEST, DemoOrchestrator, parse_intent, recommend_cross_sell
 from .policies import validate_buyer_policy, validate_merchant_policy
 from .schemas import CheckoutRequest, IntentRequest, MerchantPolicy, PaymentMethod, RazorpayVerificationRequest, SearchRequest
@@ -55,7 +55,15 @@ def service_index() -> dict[str, object]:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "healthy", "provider": "razorpay_test" if settings.razorpay_configured else "demo"}
+    try:
+        database = database_readiness()
+    except Exception as exc:
+        raise HTTPException(503, "Database readiness check failed") from exc
+    return {
+        "status": "healthy",
+        "database": database,
+        "provider": "razorpay_test" if settings.razorpay_configured else "demo",
+    }
 
 
 @app.get("/.well-known/agent-commerce")
@@ -117,23 +125,39 @@ def create_quote(payload: SearchRequest):
 
 @app.post("/api/checkout")
 def checkout(payload: CheckoutRequest):
-    # Checkout is deliberately the same gated orchestration path as the demo. Product
-    # selection cannot bypass the policy engine; custom cart execution is a future API.
-    result = DemoOrchestrator(settings).run(DEMO_REQUEST)
-    store.save(result, DEMO_REQUEST)
+    try:
+        result = DemoOrchestrator(settings, merchant_policy=store.merchant_policy).run_checkout(
+            payload.intent,
+            payload.product_id,
+            payload.cross_sell_id,
+        )
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc)) from exc
+    store.save(result, f"Typed checkout for {payload.product_id}", payload.intent.authorization)
     return result
 
 
 @app.post("/api/demo/start")
 def demo_start(payload: IntentRequest | None = None):
     request_text = payload.text if payload else DEMO_REQUEST
-    result = DemoOrchestrator(settings).run(request_text)
-    store.save(result, request_text)
+    try:
+        result = DemoOrchestrator(settings, merchant_policy=store.merchant_policy).run(request_text)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc)) from exc
+    store.save(result, request_text, parse_intent(request_text).authorization)
     return result
 
 
-@app.post("/api/demo/reset")
+@app.post("/api/demo/reset", include_in_schema=not settings.is_production)
 def demo_reset():
+    if settings.is_production:
+        raise HTTPException(404, "Not found")
     store.reset()
     return {"status": "reset"}
 

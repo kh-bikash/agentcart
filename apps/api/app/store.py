@@ -1,7 +1,7 @@
 from threading import Lock
 
 from .database import repository
-from .schemas import DemoResult, MerchantPolicy
+from .schemas import Authorization, DemoResult, MerchantPolicy
 
 
 class DemoStore:
@@ -10,10 +10,15 @@ class DemoStore:
         self.sessions: dict[str, DemoResult] = {}
         self.merchant_policy = MerchantPolicy()
 
-    def save(self, result: DemoResult, raw_request: str = "") -> None:
+    def save(
+        self,
+        result: DemoResult,
+        raw_request: str = "",
+        authorization: Authorization | None = None,
+    ) -> None:
         with self._lock:
             self.sessions[result.session_id] = result
-            repository.save_demo(result, raw_request)
+            repository.save_demo(result, raw_request, authorization)
 
     def get(self, session_id: str) -> DemoResult | None:
         cached = self.sessions.get(session_id)

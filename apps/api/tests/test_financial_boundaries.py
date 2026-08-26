@@ -1,4 +1,4 @@
-from app.catalog import get_product
+from app.catalog import get_product, search_catalog
 from app.config import Settings
 from app.demo import DemoOrchestrator, parse_intent, recommend_cross_sell
 from app.policies import validate_buyer_policy, validate_merchant_policy
@@ -30,6 +30,25 @@ def test_cross_sell_disabled_blocks_recommendation():
     intent.authorization.allow_cross_sell = False
     selection = type("Selection", (), {"product": products()[0]})()
     assert recommend_cross_sell(selection, intent).recommended_product is None
+
+
+def test_unmentioned_features_are_not_converted_into_false_hard_requirements():
+    intent = parse_intent("wireless keyboard under 6500")
+    eligible_ids = {item.product.id for item in search_catalog(intent)}
+
+    assert "hot_swappable" not in intent.requirements
+    assert "prod_keyboard_75" in eligible_ids
+    assert "prod_keyboard_air68" in eligible_ids
+
+
+def test_intent_parser_recognizes_catalog_categories_and_bounds_authorization():
+    intent = parse_intent("I need a monitor for programming under 15000")
+
+    assert intent.category == "monitor"
+    assert intent.budget.maximum == 15000
+    assert intent.authorization.max_transaction == 15000
+    assert intent.authorization.allowed_categories == ["monitor", "desk_accessory"]
+    assert search_catalog(intent)
 
 
 def test_cross_sell_exceeding_configured_amount_fails():

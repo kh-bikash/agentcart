@@ -1,7 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from typing import Iterable
 
-from sqlalchemy import create_engine, delete, event, select
+from sqlalchemy import create_engine, delete, event, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from .catalog import CATALOG
@@ -24,7 +24,7 @@ from .models import (
     Quote,
     RevenueAttribution,
 )
-from .schemas import DemoResult, MerchantPolicy
+from .schemas import Authorization, DemoResult, MerchantPolicy
 
 
 settings = get_settings()
@@ -39,6 +39,13 @@ if settings.database_url.startswith("sqlite"):
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.close()
 SessionFactory = sessionmaker(bind=engine, expire_on_commit=False)
+
+
+def database_readiness() -> str:
+    """Prove the configured persistence boundary is reachable without leaking its URL."""
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 1"))
+    return engine.dialect.name
 
 
 def init_database() -> None:
@@ -82,8 +89,14 @@ def init_database() -> None:
 
 
 class CommerceRepository:
-    def save_demo(self, result: DemoResult, raw_request: str) -> None:
+    def save_demo(
+        self,
+        result: DemoResult,
+        raw_request: str,
+        authorization: Authorization | None = None,
+    ) -> None:
         now = datetime.now(UTC)
+        authorization = authorization or Authorization(max_transaction=6500, approval_threshold=6500)
         with SessionFactory.begin() as session:
             if session.get(BuyerSession, result.session_id):
                 return
@@ -102,12 +115,12 @@ class CommerceRepository:
                     id=f"auth_{result.session_id}",
                     session_id=result.session_id,
                     currency="INR",
-                    max_spend=6500,
-                    approval_threshold=6500,
-                    allow_cross_sell=True,
-                    max_cross_sell_value=1000,
-                    allowed_categories=["mechanical_keyboard", "desk_accessory"],
-                    allowed_payment_methods=["UPI", "CARD"],
+                    max_spend=authorization.max_transaction,
+                    approval_threshold=authorization.approval_threshold,
+                    allow_cross_sell=authorization.allow_cross_sell,
+                    max_cross_sell_value=authorization.max_cross_sell_value,
+                    allowed_categories=authorization.allowed_categories,
+                    allowed_payment_methods=[method.value for method in authorization.allowed_payment_methods],
                     expires_at=now + timedelta(minutes=15),
                 )
             )
@@ -222,7 +235,7 @@ class CommerceRepository:
                     base_order_value=result.base_order_value,
                     final_order_value=result.final_order_value,
                     incremental_revenue=result.incremental_revenue,
-                    source="CONTEXTUAL_CROSS_SELL",
+                    source="CONTEXTUAL_CROSS_SELL" if result.incremental_revenue else "BASE_ORDER",
                 )
             )
 

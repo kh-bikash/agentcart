@@ -30,6 +30,7 @@ The execution lifecycle is `PROPOSE → VALIDATE → AUTHORIZE → EXECUTE → V
 
 - Buyer intent cannot raise its own authorization ceiling.
 - Catalog ranking happens only after hard constraints pass.
+- Typed checkout cannot substitute the canonical demo cart: the requested base product and optional cross-sell are executed exactly or rejected.
 - The growth agent can propose, but cannot add an item outside policy.
 - Buyer and merchant policy checks are deterministic and independently recorded.
 - Payment credentials are available only inside the registered provider boundary.
@@ -40,7 +41,7 @@ The execution lifecycle is `PROPOSE → VALIDATE → AUTHORIZE → EXECUTE → V
 
 PostgreSQL is the source of truth. The repository stores merchant policy, catalog and inventory, buyer session snapshots, authorization, carts and items, orders, both payment attempts, agent runs and decisions, audit events, and revenue attribution. An in-process cache improves repeated reads but is never the durability boundary; a cache miss reconstructs the complete result from the persisted snapshot.
 
-Schema creation and deterministic demo seeding happen during API startup. Explicit flush ordering preserves foreign-key correctness in PostgreSQL and in SQLite-backed tests with foreign keys enabled.
+Schema creation and deterministic demo seeding happen during API startup. Explicit flush ordering preserves foreign-key correctness in PostgreSQL and in SQLite-backed tests with foreign keys enabled. The health endpoint executes a database probe so deployment readiness proves the durability boundary is reachable, not merely that the API process started.
 
 ## Live trace and evidence
 
@@ -64,3 +65,7 @@ The canonical scenario permits exactly one automatic retry. UPI may change to Ca
 ## Protocol surface
 
 `InternalAgentCommerceAdapter` exposes AgentCart's own versioned manifest and structured catalog. ACP, AP2, and x402 remain future adapter seams. Compatibility is not claimed until an adapter and conformance suite exist.
+
+## Demo safety
+
+The reset endpoint exists only for deterministic local and test maintenance. It is hidden when `ENVIRONMENT=production` or Vercel supplies `VERCEL_ENV=production`, preventing public deletion of persisted submission evidence.

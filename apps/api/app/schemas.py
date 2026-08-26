@@ -1,8 +1,11 @@
 from datetime import datetime
 from enum import StrEnum
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+
+BuyerRequestText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=1000)]
 
 
 class PaymentMethod(StrEnum):
@@ -39,7 +42,7 @@ class Authorization(BaseModel):
 
 
 class IntentRequest(BaseModel):
-    text: str
+    text: BuyerRequestText
 
 
 class StructuredIntent(BaseModel):
@@ -117,8 +120,8 @@ class PaymentResult(BaseModel):
 
 class CheckoutRequest(BaseModel):
     intent: StructuredIntent
-    product_id: str
-    cross_sell_id: str | None = None
+    product_id: str = Field(min_length=1, max_length=64)
+    cross_sell_id: str | None = Field(default=None, min_length=1, max_length=64)
 
 
 class RazorpayVerificationRequest(BaseModel):
