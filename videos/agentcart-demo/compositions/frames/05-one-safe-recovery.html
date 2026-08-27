@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; container-type: size; color: #151618; }
+    .f05-ground { background: #f5f7f9; }
+    .f05-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
+    .f05-window { position: absolute; left: 205px; top: 34px; width: 1510px; height: 850px; overflow: hidden; border: 1px solid rgba(11,149,106,.18); border-radius: 18px; box-shadow: 0 18px 54px rgba(21,22,24,.10); background: #f5f7f9; }
+    .f05-shot { width: 100%; height: 100%; object-fit: fill; display: block; }
+    .f05-sharp { position: absolute; inset: 0; opacity: 0; clip-path: inset(50% 24% 1% 24% round 12px); pointer-events: none; background: url("assets/stage-policy-gate.png") center / 100% 100% no-repeat; }
+    .f05-stage-label { position: absolute; left: 125px; top: 82px; z-index: 10; padding: 13px 18px; border: 1px solid rgba(245,247,249,.14); border-radius: 9px; background: #151618; color: #f5f7f9; font: 400 21px/1 "DM Mono"; letter-spacing: .08em; }
+    .f05-stage-label b { color: #5db8a6; font-weight: 400; }
+    .f05-failure { position: absolute; z-index: 12; left: 50%; top: 565px; margin-left: -230px; width: 460px; padding: 24px 26px; border-radius: 12px; border: 1px solid rgba(232,165,90,.55); background: #151618; color: #f5f7f9; text-align: center; box-shadow: 0 18px 50px rgba(21,22,24,.22); opacity: 0; }
+    .f05-failure small { display: block; margin-bottom: 12px; font: 400 17px/1 "DM Mono"; letter-spacing: .14em; color: #e8a55a; }
+    .f05-failure strong { font: 400 40px/1 "Manrope"; letter-spacing: -.02em; }
+    .f05-proofs { position: absolute; z-index: 13; left: 50%; top: 160px; margin-left: -565px; width: 1130px; display: flex; justify-content: center; gap: 18px; }
+    .f05-proof { min-width: 250px; padding: 16px 20px; border-radius: 9px; border: 1px solid rgba(11,149,106,.18); background: rgba(245,247,249,.96); color: #151618; font: 400 20px/1 "DM Mono"; text-align: center; box-shadow: 0 8px 22px rgba(21,22,24,.08); opacity: 0; }
+    .f05-proof b { color: #0b956a; font-weight: 400; }
+    .f05-complete { position: absolute; z-index: 15; right: 112px; top: 585px; width: 485px; padding: 26px 30px; border-radius: 12px; background: #0b956a; color: #f5f7f9; box-shadow: 0 18px 45px rgba(11,149,106,.22); opacity: 0; }
+    .f05-complete small { display: block; margin-bottom: 10px; font: 400 17px/1 "DM Mono"; letter-spacing: .14em; opacity: .8; }
+    .f05-complete strong { display: block; font: 700 52px/.95 "Manrope"; letter-spacing: -.035em; }
+    .f05-complete span { display: block; margin-top: 13px; font: 400 20px/1.25 "DM Mono"; }
+  </style>
+  <div data-hf-id="hf-kyke" id="root" data-composition-id="05-one-safe-recovery" data-start="0" data-duration="17.524" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-2nvv" id="f05-ground" class="clip f05-ground" data-start="0" data-duration="17.524" data-track-index="0"></div>
+    <div data-hf-id="hf-6y6b" id="f05-content" class="clip" data-start="0" data-duration="17.524" data-track-index="1">
+      <div data-hf-id="hf-bx78" id="f05-recovery-world" class="f05-world"><div data-hf-id="hf-5gqo" class="f05-window"><img data-hf-id="hf-wwxn" class="f05-shot" src="assets/stage-policy-gate.png" alt="Real AgentCart bounded recovery state"><div data-hf-id="hf-gv29" id="f05-sharp" class="f05-sharp" aria-label="Sharp recovery detail"></div></div></div>
+      <div data-hf-id="hf-itrs" id="f05-complete-world" class="f05-world"><div data-hf-id="hf-9ywo" class="f05-window"><img data-hf-id="hf-wpav" class="f05-shot" src="assets/overview-completed.png" alt="Real AgentCart completed transaction"></div></div>
+      <div data-hf-id="hf-d7sr" id="f05-stage-label" class="f05-stage-label"><b data-hf-id="hf-6tso">RAZORPAY TEST MODE</b> · BOUNDED RECOVERY</div>
+      <div data-hf-id="hf-7pia" id="f05-failure" class="f05-failure"><small data-hf-id="hf-7kio">SCRIPTED FAILURE CLASSIFICATION</small><strong data-hf-id="hf-y02y">UPI authorization expired</strong></div>
+      <div data-hf-id="hf-3whd" class="f05-proofs"><div data-hf-id="hf-7355" id="f05-p1" class="f05-proof"><b data-hf-id="hf-27a2">01</b> · CLASSIFIED</div><div data-hf-id="hf-gg0t" id="f05-p2" class="f05-proof"><b data-hf-id="hf-2ll3">02</b> · 11 POLICIES RERUN</div><div data-hf-id="hf-lw00" id="f05-p3" class="f05-proof"><b data-hf-id="hf-2zw4">03</b> · ONE CARD RETRY</div></div>
+      <div data-hf-id="hf-plzj" id="f05-complete" class="f05-complete" data-layout-allow-overflow=""><small data-hf-id="hf-djrf">TRANSACTION COMPLETE</small><strong data-hf-id="hf-gn60">₹6,098</strong><span data-hf-id="hf-2c26">1 / 1 bounded recovery</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#f05-complete-world", { opacity: 0, scale: 1.18, filter: "blur(12px)" });
+    const f05tl = gsap.timeline({ paused: true });
+    f05tl.fromTo("#f05-recovery-world", { scale: .96, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: "power3.out" }, .02);
+    f05tl.fromTo("#f05-stage-label", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: .46, ease: "power3.out" }, .42);
+    f05tl.to("#f05-recovery-world", { scale: 1.28, x: -245, y: -80, duration: 1.45, ease: "power3.inOut" }, 1.05);
+    f05tl.to("#f05-recovery-world .f05-shot:first-child", { filter: "blur(3px)", opacity: .46, duration: .7, ease: "power2.inOut" }, 3.0);
+    f05tl.fromTo("#f05-sharp", { opacity: 0 }, { opacity: 1, duration: .45, ease: "power2.out" }, 3.18);
+    f05tl.fromTo("#f05-failure", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .52, ease: "power3.out" }, 3.35);
+    f05tl.fromTo("#f05-p1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out" }, 7.1);
+    f05tl.fromTo("#f05-p2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out" }, 8.75);
+    f05tl.fromTo("#f05-p3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out" }, 10.45);
+    f05tl.to(["#f05-recovery-world", "#f05-failure", "#f05-stage-label", ".f05-proofs"], { scale: .8, filter: "blur(12px)", opacity: 0, duration: .38, ease: "power3.in" }, 12.2);
+    f05tl.fromTo("#f05-complete-world", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .58, ease: "power3.out" }, 12.42);
+    f05tl.fromTo("#f05-complete", { opacity: 0, y: 28, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .62, ease: "power3.out" }, 13.28);
+    f05tl.to({}, { duration: 17.024 }, 0);
+    window.__timelines["05-one-safe-recovery"] = f05tl;
+  </script>
+</template>

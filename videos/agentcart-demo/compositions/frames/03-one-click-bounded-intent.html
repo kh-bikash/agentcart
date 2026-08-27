@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; container-type: size; color: #151618; }
+    .f03-ground { background: #f5f7f9; }
+    .f03-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
+    .f03-window { position: absolute; left: 205px; top: 34px; width: 1510px; height: 850px; overflow: hidden; border: 1px solid rgba(11,149,106,.18); border-radius: 18px; background: #f5f7f9; box-shadow: 0 18px 54px rgba(21,22,24,.10); }
+    .f03-shot { width: 100%; height: 100%; object-fit: fill; display: block; }
+    .f03-cursor { position: absolute; left: 1580px; top: 120px; z-index: 12; width: 36px; height: 48px; transform-origin: 5px 5px; will-change: transform; }
+    .f03-cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(21,22,24,.25)); }
+    .f03-ripple { position: absolute; left: 349px; top: 786px; width: 78px; height: 78px; margin: -39px 0 0 -39px; border: 3px solid #2563eb; border-radius: 50%; opacity: 0; transform: scale(0); z-index: 11; }
+    .f03-label { position: absolute; z-index: 15; padding: 13px 18px; border-radius: 9px; background: #151618; color: #f5f7f9; border: 1px solid rgba(245,247,249,.14); font: 400 21px/1 "DM Mono"; letter-spacing: .06em; box-shadow: 0 12px 28px rgba(21,22,24,.16); }
+    .f03-label b { color: #5db8a6; font-weight: 400; }
+    #f03-typed { left: 265px; top: 92px; }
+    #f03-max { left: 1150px; top: 124px; font-size: 24px; }
+    #f03-catalog { left: 280px; top: 105px; }
+    #f03-product { right: 175px; top: 108px; }
+    #f03-offer { right: 170px; top: 740px; background: #2563eb; font: 400 27px/1 "DM Mono"; }
+    .f03-offer-line { position: absolute; right: 170px; top: 798px; width: 415px; height: 7px; border-radius: 999px; background: #2563eb; transform-origin: left center; z-index: 15; }
+  </style>
+  <div data-hf-id="hf-hacm" id="root" data-composition-id="03-one-click-bounded-intent" data-start="0" data-duration="14.004" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-vjs7" id="f03-ground" class="clip f03-ground" data-start="0" data-duration="14.004" data-track-index="0"></div>
+    <div data-hf-id="hf-xpst" id="f03-content" class="clip" data-start="0" data-duration="14.004" data-track-index="1">
+      <div data-hf-id="hf-uz9b" id="f03-intent-world" class="f03-world"><div data-hf-id="hf-1aza" class="f03-window"><img data-hf-id="hf-cop5" class="f03-shot" src="assets/stage-intent.png" alt="Real AgentCart buyer intent stage"></div></div>
+      <div data-hf-id="hf-tw4b" id="f03-policy-world" class="f03-world"><div data-hf-id="hf-wuka" class="f03-window"><img data-hf-id="hf-b7mo" class="f03-shot" src="assets/stage-policy.png" alt="Real AgentCart product and growth-offer stage"></div></div>
+      <div data-hf-id="hf-ke7u" id="f03-cursor" class="f03-cursor"><svg data-hf-id="hf-41o5" viewBox="0 0 40 52" aria-hidden="true"><path data-hf-id="hf-8j2o" d="M3 2v38l10-9 8 17 8-4-8-16h14z" fill="#151618" stroke="#f5f7f9" stroke-width="3" stroke-linejoin="round" /></svg></div>
+      <div data-hf-id="hf-rg0a" id="f03-ripple" class="f03-ripple"></div>
+      <div data-hf-id="hf-g5ro" id="f03-typed" class="f03-label"><b data-hf-id="hf-27a2">01</b> · TYPED BUYER INTENT</div>
+      <div data-hf-id="hf-9k3k" id="f03-max" class="f03-label">MAX <b data-hf-id="hf-w0yh">₹6,500</b></div>
+      <div data-hf-id="hf-6kua" id="f03-catalog" class="f03-label"><b data-hf-id="hf-mdab">68</b> PRODUCTS SEARCHED</div>
+      <div data-hf-id="hf-zydh" id="f03-product" class="f03-label">SELECTED · <b data-hf-id="hf-q8e1">KEYPRO 75</b></div>
+      <div data-hf-id="hf-ds5l" id="f03-offer" class="f03-label">ONE RELEVANT OFFER · +₹599</div>
+      <div data-hf-id="hf-37jq" id="f03-offer-line" class="f03-offer-line"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#f03-policy-world", { opacity: 0, x: 180, filter: "blur(10px)" });
+    gsap.set(["#f03-typed", "#f03-max", "#f03-catalog", "#f03-product", "#f03-offer"], { opacity: 0, y: 14 });
+    gsap.set("#f03-offer-line", { opacity: 0, scaleX: 0 });
+    const f03tl = gsap.timeline({ paused: true });
+    f03tl.fromTo("#f03-intent-world", { scale: .95, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: "power3.out" }, 0.02);
+    f03tl.to("#f03-cursor", { x: -1231, y: 666, duration: .72, ease: "power3.out" }, .1);
+    f03tl.to("#f03-cursor", { scale: .86, duration: .09, ease: "power2.in", yoyo: true, repeat: 1 }, .86);
+    f03tl.set("#f03-ripple", { opacity: 1, scale: 0 }, .88);
+    f03tl.to("#f03-ripple", { opacity: 0, scale: 4.5, duration: .76, ease: "power3.out", immediateRender: false }, .88);
+    f03tl.fromTo("#f03-typed", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .38, ease: "power3.out" }, 1.28);
+    f03tl.to("#f03-intent-world", { scale: 1.58, x: 215, y: -260, duration: 1.45, ease: "power3.inOut" }, 2.05);
+    f03tl.fromTo("#f03-max", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out" }, 3.68);
+    f03tl.to("#f03-intent-world", { x: -170, opacity: 0, filter: "blur(10px)", duration: .34, ease: "power3.in" }, 5.4);
+    f03tl.fromTo("#f03-policy-world", { x: 180, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: .42, ease: "power3.out" }, 5.4);
+    f03tl.set(["#f03-typed", "#f03-max", "#f03-cursor"], { opacity: 0 }, 5.4);
+    f03tl.to("#f03-policy-world", { scale: 1.26, x: -215, y: -135, duration: 1.25, ease: "power3.inOut" }, 5.95);
+    f03tl.fromTo("#f03-catalog", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .36, ease: "power3.out" }, 6.8);
+    f03tl.fromTo("#f03-product", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .36, ease: "power3.out" }, 8.0);
+    f03tl.to("#f03-policy-world", { scale: 1.48, x: -365, y: -250, duration: 1.45, ease: "power3.inOut" }, 9.3);
+    f03tl.set(["#f03-catalog", "#f03-product"], { opacity: 0 }, 9.3);
+    f03tl.fromTo("#f03-offer", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .46, ease: "power3.out" }, 10.35);
+    f03tl.fromTo("#f03-offer-line", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .58, ease: "power3.out" }, 10.68);
+    f03tl.to({}, { duration: 13.504 }, 0);
+    window.__timelines["03-one-click-bounded-intent"] = f03tl;
+  </script>
+</template>

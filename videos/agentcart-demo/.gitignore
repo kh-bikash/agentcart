@@ -1,0 +1,11 @@
+.hyperframes/
+.thumbnails/
+.venv-audio/
+.waveform-cache/
+capture/
+snapshots/
+renders/
+node_modules/
+AGENTS.md
+CLAUDE.md
+audio_request.json

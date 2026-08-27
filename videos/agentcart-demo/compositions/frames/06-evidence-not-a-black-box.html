@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; container-type: size; color: #151618; }
+    .f06-ground { background: #f5f7f9; }
+    .f06-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+    .f06-window { position: absolute; left: 205px; top: 34px; width: 1510px; height: 850px; overflow: hidden; border: 1px solid rgba(11,149,106,.18); border-radius: 18px; box-shadow: 0 18px 54px rgba(21,22,24,.10); background: #f5f7f9; }
+    .f06-shot { width: 100%; height: 100%; object-fit: fill; display: block; }
+    .f06-label { position: absolute; z-index: 10; left: 106px; top: 76px; padding: 13px 18px; border-radius: 9px; background: #151618; color: #f5f7f9; font: 400 21px/1 "DM Mono"; letter-spacing: .09em; }
+    .f06-label b { color: #5db8a6; font-weight: 400; }
+    .f06-tracker { position: absolute; z-index: 9; left: 660px; top: 418px; width: 5px; height: 390px; border-radius: 999px; background: #2563eb; transform-origin: top center; box-shadow: 0 0 0 6px rgba(37,99,235,.1); }
+    .f06-step { position: absolute; z-index: 10; left: 690px; padding: 9px 13px; border-radius: 7px; background: rgba(21,22,24,.94); color: #f5f7f9; font: 400 17px/1 "DM Mono"; opacity: 0; }
+    #f06-s1 { top: 440px; } #f06-s2 { top: 545px; } #f06-s3 { top: 650px; } #f06-s4 { top: 755px; }
+    .f06-cursor { position: absolute; left: 1780px; top: 760px; z-index: 15; width: 36px; height: 48px; transform-origin: 5px 5px; }
+    .f06-cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(21,22,24,.25)); }
+    .f06-ring { position: absolute; z-index: 14; width: 74px; height: 74px; margin: -37px 0 0 -37px; border: 3px solid #2563eb; border-radius: 50%; opacity: 0; transform: scale(0); }
+    #f06-r1 { left: 1362px; top: 221px; } #f06-r2 { left: 1488px; top: 221px; } #f06-r3 { left: 1615px; top: 221px; }
+    .f06-receipt { position: absolute; z-index: 16; right: 108px; top: 455px; width: 570px; padding: 24px 28px 28px; border-radius: 10px; border: 1px solid rgba(245,247,249,.16); background: #151618; color: #f5f7f9; box-shadow: 0 20px 54px rgba(21,22,24,.22); opacity: 0; }
+    .f06-receipt-head { padding-bottom: 14px; border-bottom: 1px solid rgba(245,247,249,.14); font: 400 18px/1 "DM Mono"; color: #5db8a6; letter-spacing: .12em; }
+    .f06-row { display: flex; justify-content: space-between; gap: 24px; padding-top: 18px; font: 400 22px/1.1 "DM Mono"; opacity: 0; }
+    .f06-row span:first-child { color: rgba(245,247,249,.58); } .f06-row strong { font-weight: 400; color: #f5f7f9; }
+    .f06-row:last-child strong { color: #5db8a6; font-size: 30px; }
+  </style>
+  <div data-hf-id="hf-f4sw" id="root" data-composition-id="06-evidence-not-a-black-box" data-start="0" data-duration="15.845" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-ndi5" id="f06-ground" class="clip f06-ground" data-start="0" data-duration="15.845" data-track-index="0"></div>
+    <div data-hf-id="hf-afl4" id="f06-content" class="clip" data-start="0" data-duration="15.845" data-track-index="1">
+      <div data-hf-id="hf-9dgr" id="f06-world" class="f06-world" data-layout-allow-overflow=""><div data-hf-id="hf-i3l9" class="f06-window"><img data-hf-id="hf-axfu" class="f06-shot" src="assets/transactions.png" alt="Real AgentCart durable transaction audit timeline"></div></div>
+      <div data-hf-id="hf-vabd" id="f06-label" class="f06-label"><b data-hf-id="hf-u3lo">✱</b> SERVER PERSISTED · INTEGRITY HASHED</div>
+      <div data-hf-id="hf-d7n8" id="f06-tracker" class="f06-tracker"></div><div data-hf-id="hf-cokd" id="f06-s1" class="f06-step">REQUEST</div><div data-hf-id="hf-qbep" id="f06-s2" class="f06-step">POLICY</div><div data-hf-id="hf-zkie" id="f06-s3" class="f06-step">ORDER</div><div data-hf-id="hf-g3ab" id="f06-s4" class="f06-step">RECOVERY → COMPLETE</div>
+      <div data-hf-id="hf-jz6q" id="f06-cursor" class="f06-cursor"><svg data-hf-id="hf-41o5" viewBox="0 0 40 52" aria-hidden="true"><path data-hf-id="hf-8j2o" d="M3 2v38l10-9 8 17 8-4-8-16h14z" fill="#151618" stroke="#f5f7f9" stroke-width="3" stroke-linejoin="round" /></svg></div>
+      <div data-hf-id="hf-ti3b" id="f06-r1" class="f06-ring"></div><div data-hf-id="hf-ku7g" id="f06-r2" class="f06-ring"></div><div data-hf-id="hf-llv9" id="f06-r3" class="f06-ring"></div>
+      <div data-hf-id="hf-e9b8" id="f06-receipt" class="f06-receipt"><div data-hf-id="hf-seyh" class="f06-receipt-head">PRODUCTION HEALTH RECEIPT</div><div data-hf-id="hf-eak9" id="f06-row1" class="f06-row"><span data-hf-id="hf-hrrw">database</span><strong data-hf-id="hf-xnog">postgresql</strong></div><div data-hf-id="hf-i8oa" id="f06-row2" class="f06-row"><span data-hf-id="hf-xyp4">provider</span><strong data-hf-id="hf-zel5">razorpay_test</strong></div><div data-hf-id="hf-m6sb" id="f06-row3" class="f06-row"><span data-hf-id="hf-zlhr">revenue</span><strong data-hf-id="hf-obbe">₹599</strong></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const f06tl = gsap.timeline({ paused: true });
+    f06tl.fromTo("#f06-world", { scale: .96, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: "power3.out" }, .02);
+    f06tl.fromTo("#f06-label", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: .48, ease: "power3.out" }, .45);
+    f06tl.to("#f06-world", { scale: 1.18, x: 70, y: -95, duration: 1.35, ease: "power3.inOut" }, 1.2);
+    f06tl.fromTo("#f06-tracker", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 3.45, ease: "power2.inOut" }, 3.2);
+    [3.35, 4.45, 5.55, 6.55].forEach((at, i) => f06tl.fromTo(`#f06-s${i + 1}`, { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: .32, ease: "power3.out" }, at));
+    f06tl.to("#f06-world", { scale: 1, x: 0, y: 0, duration: .72, ease: "power3.inOut" }, 7.3);
+    f06tl.set(["#f06-tracker", ".f06-step", "#f06-label"], { opacity: 0 }, 7.3);
+    const f06clicks = [{x:-418,y:-539,ring:"#f06-r1",at:7.65},{x:-292,y:-539,ring:"#f06-r2",at:8.95},{x:-165,y:-539,ring:"#f06-r3",at:10.2}];
+    f06clicks.forEach(c => { f06tl.to("#f06-cursor", { x:c.x, y:c.y, duration:.58, ease:"power3.inOut" }, c.at); f06tl.to("#f06-cursor", { scale:.86, duration:.08, ease:"power2.in", yoyo:true, repeat:1 }, c.at+.6); f06tl.set(c.ring, { opacity:1, scale:0 }, c.at+.62); f06tl.to(c.ring, { opacity:0, scale:3.8, duration:.62, ease:"power3.out", immediateRender:false }, c.at+.62); });
+    f06tl.fromTo("#f06-receipt", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: .5, ease: "power3.out" }, 11.5);
+    f06tl.to("#f06-world", { opacity: .42, duration: .35, ease: "power2.out" }, 11.5);
+    f06tl.fromTo("#f06-row1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .36, ease: "power3.out" }, 12.05);
+    f06tl.fromTo("#f06-row2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .36, ease: "power3.out" }, 12.85);
+    f06tl.fromTo("#f06-row3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .36, ease: "power3.out" }, 13.65);
+    f06tl.to({}, { duration: 15.445 }, 0);
+    window.__timelines["06-evidence-not-a-black-box"] = f06tl;
+  </script>
+</template>

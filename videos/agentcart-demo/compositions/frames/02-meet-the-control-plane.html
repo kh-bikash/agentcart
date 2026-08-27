@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; container-type: size; color: #151618; }
+    .f02-ground { background: #f5f7f9; }
+    .f02-eyebrow { position: absolute; left: 180px; top: 44px; z-index: 7; padding: 11px 16px; border: 1px solid rgba(11,149,106,.18); border-radius: 999px; background: rgba(245,247,249,.96); font: 400 20px/1 "DM Mono"; letter-spacing: .08em; color: #0b956a; }
+    .f02-eyebrow b { color: #2563eb; }
+    .f02-window { position: absolute; left: 160px; top: 86px; width: 1600px; height: 784px; border: 1px solid rgba(11,149,106,.18); border-radius: 20px; background: #f5f7f9; box-shadow: 0 20px 60px rgba(21,22,24,.10); overflow: hidden; transform-origin: 50% 50%; will-change: transform, filter, opacity; }
+    .f02-chrome { position: absolute; inset: 0 0 auto 0; height: 44px; display: flex; align-items: center; padding: 0 18px; gap: 9px; background: #151618; z-index: 3; }
+    .f02-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #fde2d0; opacity: .6; }
+    .f02-url { margin-left: 12px; font: 400 18px/1 "DM Mono"; color: #f5f7f9; opacity: .78; }
+    .f02-zoom-outer, .f02-zoom-inner { position: absolute; inset: 44px 0 0; transform-origin: 50% 50%; will-change: transform; }
+    .f02-shot { width: 100%; height: 100%; object-fit: fill; display: block; }
+    .f02-target { position: absolute; left: 600px; top: 296px; width: 212px; height: 46px; border: 2px solid rgba(37,99,235,0); border-radius: 10px; transform-origin: 50% 50%; }
+    .f02-focus { position: absolute; left: 588px; top: 286px; width: 236px; height: 66px; border: 3px solid #2563eb; border-radius: 14px; opacity: 0; box-shadow: 0 0 0 8px rgba(37,99,235,.10); }
+    .f02-cursor { position: absolute; left: 1500px; top: 120px; z-index: 10; width: 38px; height: 48px; transform-origin: 5px 5px; will-change: transform; }
+    .f02-cursor svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(21,22,24,.25)); }
+    .f02-ripple { position: absolute; left: 706px; top: 319px; width: 80px; height: 80px; margin: -40px 0 0 -40px; border: 3px solid #2563eb; border-radius: 50%; opacity: 0; transform: scale(0); pointer-events: none; z-index: 9; }
+    .f02-result { position: absolute; left: 50%; top: 390px; margin-left: -335px; width: 670px; z-index: 12; padding: 28px 36px; border-radius: 12px; background: #151618; color: #f5f7f9; border: 1px solid rgba(245,247,249,.16); text-align: center; opacity: 0; }
+    .f02-result small { display: block; margin-bottom: 12px; font: 400 18px/1 "DM Mono"; letter-spacing: .16em; color: #5db8a6; }
+    .f02-result strong { font: 400 46px/1.08 "Manrope"; letter-spacing: -.025em; }
+  </style>
+  <div data-hf-id="hf-f3hv" id="root" data-composition-id="02-meet-the-control-plane" data-start="0" data-duration="8.713" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-uyvl" id="f02-ground" class="clip f02-ground" data-start="0" data-duration="8.713" data-track-index="0"></div>
+    <div data-hf-id="hf-hjds" id="f02-content" class="clip" data-start="0" data-duration="8.713" data-track-index="1">
+      <div data-hf-id="hf-fwcx" id="f02-eyebrow" class="f02-eyebrow"><b data-hf-id="hf-u3lo">✱</b> RAZORPAY MERCHANT → AGENT-READY</div>
+      <div data-hf-id="hf-7ps6" id="f02-window" class="f02-window">
+        <div data-hf-id="hf-8gg7" class="f02-chrome"><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i><i data-hf-id="hf-y7e5"></i><span data-hf-id="hf-onjx" class="f02-url">agentcart-razorpay.vercel.app</span></div>
+        <div data-hf-id="hf-ujob" id="f02-zoom-outer" class="f02-zoom-outer" data-layout-allow-overflow=""><div data-hf-id="hf-i49v" id="f02-zoom-inner" class="f02-zoom-inner" data-layout-allow-overflow="">
+          <img data-hf-id="hf-1t08" class="f02-shot" src="assets/full-page.png" alt="Real AgentCart production landing page">
+          <div data-hf-id="hf-zs5u" id="f02-target" class="f02-target"></div><div data-hf-id="hf-6u2o" id="f02-focus" class="f02-focus"></div>
+          <div data-hf-id="hf-0082" id="f02-ripple" class="f02-ripple"></div>
+        </div></div>
+      </div>
+      <div data-hf-id="hf-odnm" id="f02-cursor" class="f02-cursor"><svg data-hf-id="hf-41o5" viewBox="0 0 40 52" aria-hidden="true"><path data-hf-id="hf-8j2o" d="M3 2v38l10-9 8 17 8-4-8-16h14z" fill="#151618" stroke="#f5f7f9" stroke-width="3" stroke-linejoin="round" /></svg></div>
+      <div data-hf-id="hf-ihpe" id="f02-result" class="f02-result"><small data-hf-id="hf-7cuu">CONTROL PLANE ONLINE</small><strong data-hf-id="hf-1t1y">Deterministic policy gates</strong></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const f02tl = gsap.timeline({ paused: true });
+    f02tl.fromTo("#f02-window", { scale: .92, y: 34, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .7, ease: "power3.out" }, 0.02);
+    f02tl.fromTo("#f02-eyebrow", { x: -28, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: "power3.out" }, .45);
+    f02tl.to("#f02-zoom-outer", { scale: 1.46, duration: 1.55, ease: "power3.inOut" }, 2.15);
+    f02tl.to("#f02-zoom-inner", { x: 78, y: 98, duration: 1.55, ease: "power3.inOut" }, 2.15);
+    f02tl.to("#f02-cursor", { x: -780, y: 332, duration: 1.45, ease: "power3.inOut" }, 2.35);
+    f02tl.fromTo("#f02-focus", { opacity: 0, scale: .88 }, { opacity: 1, scale: 1, duration: .32, ease: "power3.out" }, 4.55);
+    f02tl.to(["#f02-cursor", "#f02-target"], { scale: .9, duration: .09, ease: "power2.in", yoyo: true, repeat: 1 }, 5.0);
+    f02tl.set("#f02-ripple", { opacity: 1, scale: 0 }, 5.04);
+    f02tl.to("#f02-ripple", { scale: 4.2, opacity: 0, duration: .82, ease: "power3.out", immediateRender: false }, 5.04);
+    f02tl.to("#f02-window", { scale: 1.16, filter: "blur(8px)", opacity: .28, duration: .36, ease: "power3.in" }, 6.2);
+    f02tl.fromTo("#f02-result", { scale: .88, filter: "blur(10px)", opacity: 0 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: .5, ease: "power3.out" }, 6.38);
+    f02tl.to("#f02-eyebrow", { opacity: 0, duration: .18, ease: "power2.out" }, 6.12);
+    f02tl.to({}, { duration: 8.213 }, 0);
+    window.__timelines["02-meet-the-control-plane"] = f02tl;
+  </script>
+</template>

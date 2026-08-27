@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #F5F7F9;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-3dt3" id="root" data-composition-id="main" data-start="0" data-duration="80.362" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-lrut" id="el-01-money-needs-boundaries" class="scene" data-composition-id="01-money-needs-boundaries" data-composition-src="compositions/frames/01-money-needs-boundaries.html" data-start="0" data-duration="6.139" data-track-index="0"></div>
+      <audio data-hf-id="hf-7rwf" id="el-01-money-needs-boundaries-voice" src="assets/voice/01.wav" data-start="0" data-duration="5.739" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-g4r8" id="el-02-meet-the-control-plane" class="scene" data-composition-id="02-meet-the-control-plane" data-composition-src="compositions/frames/02-meet-the-control-plane.html" data-start="5.739" data-duration="8.713" data-track-index="1"></div>
+      <audio data-hf-id="hf-a7os" id="el-02-meet-the-control-plane-voice" src="assets/voice/02.wav" data-start="5.739" data-duration="8.213" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-q4e2" id="el-03-one-click-bounded-intent" class="scene" data-composition-id="03-one-click-bounded-intent" data-composition-src="compositions/frames/03-one-click-bounded-intent.html" data-start="13.951999999999998" data-duration="14.004" data-track-index="0"></div>
+      <audio data-hf-id="hf-w3k5" id="el-03-one-click-bounded-intent-voice" src="assets/voice/03.wav" data-start="13.951999999999998" data-duration="13.504" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-38hz" id="el-04-independent-policy-gates" class="scene" data-composition-id="04-independent-policy-gates" data-composition-src="compositions/frames/04-independent-policy-gates.html" data-start="27.455999999999996" data-duration="11.749" data-track-index="1"></div>
+      <audio data-hf-id="hf-g07w" id="el-04-independent-policy-gates-voice" src="assets/voice/04.wav" data-start="27.455999999999996" data-duration="11.349" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-z8t6" id="el-05-one-safe-recovery" class="scene" data-composition-id="05-one-safe-recovery" data-composition-src="compositions/frames/05-one-safe-recovery.html" data-start="38.80499999999999" data-duration="17.524" data-track-index="0"></div>
+      <audio data-hf-id="hf-mabw" id="el-05-one-safe-recovery-voice" src="assets/voice/05.wav" data-start="38.80499999999999" data-duration="17.024" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-z1sm" id="el-06-evidence-not-a-black-box" class="scene" data-composition-id="06-evidence-not-a-black-box" data-composition-src="compositions/frames/06-evidence-not-a-black-box.html" data-start="55.82899999999999" data-duration="15.845" data-track-index="1"></div>
+      <audio data-hf-id="hf-e6gr" id="el-06-evidence-not-a-black-box-voice" src="assets/voice/06.wav" data-start="55.82899999999999" data-duration="15.445" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-a1ux" id="el-07-agentic-commerce-controlled" class="scene" data-composition-id="07-agentic-commerce-controlled" data-composition-src="compositions/frames/07-agentic-commerce-controlled.html" data-start="71.274" data-duration="9.088" data-track-index="0"></div>
+      <audio data-hf-id="hf-smbm" id="el-07-agentic-commerce-controlled-voice" src="assets/voice/07.wav" data-start="71.274" data-duration="9.088" data-track-index="10" data-volume="1"></audio>
+
+      <!-- SFX -->
+      <audio data-hf-id="hf-sq1q" id="el-sfx-0" src="assets/sfx/click-soft.mp3" data-start="5.739" data-duration="0.37" data-track-index="20" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-kw3m" id="el-sfx-1" src="assets/sfx/click-soft.mp3" data-start="13.952" data-duration="0.37" data-track-index="21" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-k7e4" id="el-sfx-2" src="assets/sfx/whoosh-short.mp3" data-start="13.952" data-duration="0.57" data-track-index="22" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-4zb5" id="el-sfx-3" src="assets/sfx/click-soft.mp3" data-start="55.829" data-duration="0.37" data-track-index="23" data-volume="0.35"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      // ── frame transitions (injected by transitions.mjs) ──
+      (function () { var tl = window.__timelines["main"];
+        tl.to("#el-01-money-needs-boundaries", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 5.739);
+        tl.fromTo("#el-02-meet-the-control-plane", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 5.739);
+        tl.to("#el-02-meet-the-control-plane", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 13.952);
+        tl.fromTo("#el-03-one-click-bounded-intent", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 13.952);
+        tl.to("#el-03-one-click-bounded-intent", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 27.456);
+        tl.fromTo("#el-04-independent-policy-gates", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 27.456);
+        tl.to("#el-04-independent-policy-gates", { scaleX: 0, transformOrigin: "left center", duration: 0.4, ease: "power3.inOut" }, 38.805);
+        tl.fromTo("#el-05-one-safe-recovery", { scaleX: 0, transformOrigin: "right center", opacity: 1 }, { scaleX: 1, transformOrigin: "right center", duration: 0.4, ease: "power3.inOut" }, 38.805);
+        tl.to("#el-05-one-safe-recovery", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 55.829);
+        tl.fromTo("#el-06-evidence-not-a-black-box", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 55.829);
+        tl.to("#el-06-evidence-not-a-black-box", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 71.274);
+        tl.fromTo("#el-07-agentic-commerce-controlled", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 71.274);
+        tl.to({}, { duration: 80.362 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
+      })();
+    </script>
+  </body>
+</html>

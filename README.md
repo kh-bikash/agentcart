@@ -19,6 +19,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/kh-bikash/agentcart/actions/workflows/ci.yml"><img src="https://github.com/kh-bikash/agentcart/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://github.com/kh-bikash/agentcart/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-14b8a6" alt="Release v1.0.0" /></a>
+</p>
+
+<p align="center">
   <img src="docs/assets/agentcart-hero.svg" alt="Animated AgentCart commerce workflow" width="100%" />
 </p>
 
@@ -48,6 +53,8 @@ A scripted UPI authorization expires. AgentCart classifies the failure, reruns e
 | Integrate Razorpay correctly | The server creates a genuine test Order, verifies Checkout signatures against its persisted order, and validates webhook HMAC over the raw body. |
 
 ## Watch the system work
+
+The repository includes the fully reproducible [cinematic product-demo source](videos/agentcart-demo/) built from real AgentCart screens, synchronized narration, click feedback, and camera-directed zooms.
 
 1. Open the [live AgentCart workspace](https://agentcart-razorpay.vercel.app).
 2. Select **Run AI Commerce Demo**.
@@ -359,6 +366,7 @@ Agentcart/
 │   ├── csv/                  # Example audit CSV
 │   └── pdf/                  # Example audit PDF
 ├── scripts/                  # Reproducible artifact generators
+├── videos/agentcart-demo/    # Cinematic demo source, narration, and real UI assets
 ├── ARCHITECTURE.md           # Trust boundaries and design details
 └── docker-compose.yml        # Local PostgreSQL + API + web stack
 ```

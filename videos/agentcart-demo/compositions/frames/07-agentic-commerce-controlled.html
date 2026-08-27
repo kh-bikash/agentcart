@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; container-type: size; color: #151618; }
+    .f07-ground { background: #f5f7f9; }
+    .f07-proof-window { position: absolute; left: 90px; top: 78px; width: 1170px; height: 660px; overflow: hidden; border: 1px solid rgba(11,149,106,.18); border-radius: 18px; background: #f5f7f9; box-shadow: 0 18px 52px rgba(21,22,24,.10); }
+    .f07-shot { width: 100%; height: 100%; display: block; object-fit: fill; }
+    .f07-stat { position: absolute; right: 92px; top: 170px; width: 500px; text-align: center; }
+    .f07-stat small { display: block; margin-bottom: 16px; font: 400 21px/1 "DM Mono"; letter-spacing: .14em; color: #0b956a; }
+    #f07-counter { display: inline-block; min-width: 370px; font: 400 128px/.9 "Manrope"; letter-spacing: -.05em; color: #151618; font-variant-numeric: tabular-nums; transform-origin: center; }
+    .f07-stat span { display: block; margin-top: 20px; font: 400 26px/1 "DM Mono"; color: #2563eb; }
+    .f07-burst { position: absolute; inset: 0 0 184px; }
+    .f07-receipt { position: absolute; left: 50%; top: 48%; width: 410px; padding: 22px 24px; border: 1px solid rgba(11,149,106,.18); border-radius: 12px; background: #f5f7f9; color: #151618; text-align: center; box-shadow: 0 12px 34px rgba(21,22,24,.08); font: 400 21px/1.2 "DM Mono"; letter-spacing: .04em; }
+    .f07-receipt b { display: block; margin-bottom: 8px; color: #0b956a; font-weight: 400; }
+    .f07-lockup { position: absolute; left: 0; right: 0; top: 190px; z-index: 12; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+    .f07-brand-row { position: relative; display: flex; align-items: center; gap: 26px; }
+    .f07-logo { width: 112px; height: 112px; }
+    .f07-wordmark { font: 700 98px/1 "Manrope"; letter-spacing: -.045em; color: #151618; }
+    .f07-ring { position: absolute; left: 35px; top: -22px; width: 156px; height: 156px; overflow: visible; }
+    .f07-ring circle { fill: none; stroke: #2563eb; stroke-width: 5; transform-origin: 80px 80px; transform: rotate(-90deg); }
+    .f07-tagline { margin-top: 66px; font: 400 70px/1 "Manrope"; letter-spacing: -.035em; color: #151618; }
+    .f07-url { margin-top: 34px; padding: 16px 24px; border-radius: 999px; background: #2563eb; color: #f5f7f9; font: 400 25px/1 "DM Mono"; letter-spacing: .04em; }
+  </style>
+  <div data-hf-id="hf-bqi6" id="root" data-composition-id="07-agentic-commerce-controlled" data-start="0" data-duration="9.088" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-ymj7" id="f07-ground" class="clip f07-ground" data-start="0" data-duration="9.088" data-track-index="0"></div>
+    <div data-hf-id="hf-uzpj" id="f07-content" class="clip" data-start="0" data-duration="9.088" data-track-index="1">
+      <div data-hf-id="hf-v6ny" id="f07-proof-window" class="f07-proof-window"><img data-hf-id="hf-4b3b" class="f07-shot" src="assets/revenue.png" alt="Real AgentCart revenue attribution view"></div>
+      <div data-hf-id="hf-qszm" id="f07-stat" class="f07-stat"><small data-hf-id="hf-cqqu">CONTEXTUAL CROSS-SELL</small><span data-hf-id="hf-nxm1" id="f07-counter">₹0</span><span data-hf-id="hf-gbh9">ATTRIBUTED REVENUE</span></div>
+      <div data-hf-id="hf-bktq" id="f07-burst" class="f07-burst"><div data-hf-id="hf-9ggl" id="f07-r1" class="f07-receipt"><b data-hf-id="hf-vnzq">REAL PRODUCT</b>production deployment</div><div data-hf-id="hf-tdcq" id="f07-r2" class="f07-receipt"><b data-hf-id="hf-9pxu">NEON PERSISTENCE</b>durable audit trail</div><div data-hf-id="hf-cvm4" id="f07-r3" class="f07-receipt"><b data-hf-id="hf-hdyx">BOUNDED RECOVERY</b>one authorized retry</div></div>
+      <div data-hf-id="hf-b1qi" id="f07-lockup" class="f07-lockup"><div data-hf-id="hf-puy6" class="f07-brand-row"><svg data-hf-id="hf-caqc" class="f07-ring" viewBox="0 0 160 160"><circle data-hf-id="hf-cdzx" id="f07-ring-path" cx="80" cy="80" r="72" /></svg><img data-hf-id="hf-0oe0" class="f07-logo" src="assets/logo-34b06559.svg" alt="AgentCart mark"><div data-hf-id="hf-tif0" class="f07-wordmark">AgentCart</div></div><div data-hf-id="hf-q7hk" class="f07-tagline">Agentic commerce, controlled.</div><div data-hf-id="hf-fdxb" class="f07-url">agentcart-razorpay.vercel.app</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const f07tl = gsap.timeline({ paused: true });
+    f07tl.fromTo("#f07-proof-window", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: .52, ease: "power3.out" }, .02);
+    f07tl.fromTo("#f07-stat", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: .52, ease: "power3.out" }, .18);
+    const f07count = { value: 0 };
+    f07tl.to(f07count, { value: 599, duration: 2.0, ease: "power3.out", onUpdate: () => { document.getElementById("f07-counter").textContent = `₹${Math.round(f07count.value)}`; } }, .35);
+    f07tl.fromTo("#f07-counter", { scale: .5 }, { scale: 1, duration: 2.0, ease: "power3.out" }, .35);
+    f07tl.to(["#f07-proof-window", "#f07-stat"], { scale: .78, filter: "blur(12px)", opacity: 0, duration: .38, ease: "power3.in" }, 2.8);
+    const f07targets = [{id:"#f07-r1",x:-470,y:-5},{id:"#f07-r2",x:0,y:-5},{id:"#f07-r3",x:470,y:-5}];
+    f07targets.forEach((v,i) => f07tl.fromTo(v.id, { xPercent:-50, yPercent:-50, x:0, y:0, scale:.6, opacity:0 }, { x:v.x, y:v.y, scale:1, opacity:1, duration:1.18, ease:"power3.out" }, 3.0 + i*.07));
+    f07tl.to("#f07-burst", { opacity: 0, scale: .88, duration: .34, ease: "power3.in" }, 5.6);
+    const f07path = document.getElementById("f07-ring-path");
+    const f07len = f07path.getTotalLength();
+    f07path.style.strokeDasharray = `${f07len}`;
+    f07path.style.strokeDashoffset = `${f07len}`;
+    f07tl.fromTo("#f07-lockup", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .62, ease: "power3.out" }, 5.64);
+    f07tl.to("#f07-ring-path", { strokeDashoffset: 0, duration: .72, ease: "power2.out" }, 5.68);
+    f07tl.fromTo(".f07-wordmark", { x: -26, opacity: 0 }, { x: 0, opacity: 1, duration: .52, ease: "power3.out" }, 6.02);
+    f07tl.fromTo(".f07-tagline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: "power3.out" }, 6.5);
+    f07tl.fromTo(".f07-url", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: "power3.out" }, 7.18);
+    f07tl.to({}, { duration: 9.088 }, 0);
+    window.__timelines["07-agentic-commerce-controlled"] = f07tl;
+  </script>
+</template>

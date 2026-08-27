@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; container-type: size; color: #151618; }
+    .f04-ground { background: #f5f7f9; }
+    .f04-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+    .f04-window { position: absolute; left: 205px; top: 34px; width: 1510px; height: 850px; overflow: hidden; border: 1px solid rgba(11,149,106,.18); border-radius: 18px; box-shadow: 0 18px 54px rgba(21,22,24,.10); background: #f5f7f9; }
+    .f04-shot { width: 100%; height: 100%; object-fit: fill; display: block; }
+    .f04-title { position: absolute; left: 90px; top: 70px; z-index: 8; padding: 16px 22px; border-radius: 10px; background: #151618; color: #f5f7f9; font: 400 24px/1 "DM Mono"; letter-spacing: .08em; }
+    .f04-title b { color: #5db8a6; font-weight: 400; }
+    .f04-focus { position: absolute; z-index: 7; border: 4px solid #2563eb; border-radius: 18px; box-shadow: 0 0 0 9px rgba(37,99,235,.11); opacity: 0; }
+    #f04-focus-buyer { left: 410px; top: 240px; width: 580px; height: 570px; }
+    #f04-focus-merchant { left: 930px; top: 240px; width: 580px; height: 570px; }
+    #f04-focus-life { left: 410px; top: 746px; width: 1100px; height: 104px; }
+    .f04-chip { position: absolute; z-index: 9; top: 108px; padding: 13px 18px; border: 1px solid rgba(245,247,249,.14); border-radius: 9px; background: #151618; color: #f5f7f9; font: 400 22px/1 "DM Mono"; letter-spacing: .05em; opacity: 0; }
+    #f04-buyer-chip { right: 145px; }
+    #f04-merchant-chip { left: 145px; }
+    .f04-counter-card { position: absolute; z-index: 11; right: 105px; top: 620px; width: 360px; height: 190px; display: grid; place-items: center; border: 1px solid rgba(11,149,106,.2); border-radius: 12px; background: #f5f7f9; box-shadow: 0 12px 34px rgba(21,22,24,.10); opacity: 0; }
+    .f04-counter-wrap { width: 300px; text-align: center; white-space: nowrap; }
+    #f04-counter { display: inline-block; min-width: 120px; font: 400 92px/.9 "Manrope"; letter-spacing: -.04em; color: #0b956a; font-variant-numeric: tabular-nums; transform-origin: center; }
+    .f04-suffix { display: inline-block; margin-left: 8px; font: 400 34px/1 "DM Mono"; color: #2563eb; }
+    .f04-counter-card small { display: block; margin-top: 18px; font: 400 18px/1 "DM Mono"; letter-spacing: .13em; color: #151618; }
+  </style>
+  <div data-hf-id="hf-0uuq" id="root" data-composition-id="04-independent-policy-gates" data-start="0" data-duration="11.749" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-rgby" id="f04-ground" class="clip f04-ground" data-start="0" data-duration="11.749" data-track-index="0"></div>
+    <div data-hf-id="hf-2h9j" id="f04-content" class="clip" data-start="0" data-duration="11.749" data-track-index="1">
+      <div data-hf-id="hf-9ems" id="f04-world" class="f04-world"><div data-hf-id="hf-9bvn" class="f04-window"><img data-hf-id="hf-jou2" class="f04-shot" src="assets/policies.png" alt="Real AgentCart Policies control center"></div></div>
+      <div data-hf-id="hf-inno" id="f04-title" class="f04-title"><b data-hf-id="hf-u3lo">✱</b> INDEPENDENT POLICY GATES</div>
+      <div data-hf-id="hf-n9yq" id="f04-focus-buyer" class="f04-focus"></div><div data-hf-id="hf-68nt" id="f04-focus-merchant" class="f04-focus"></div><div data-hf-id="hf-0sh3" id="f04-focus-life" class="f04-focus"></div>
+      <div data-hf-id="hf-cwcl" id="f04-buyer-chip" class="f04-chip">01 · BUYER BOUNDARY</div><div data-hf-id="hf-l0uq" id="f04-merchant-chip" class="f04-chip">02 · MERCHANT BOUNDARY</div>
+      <div data-hf-id="hf-9tqq" id="f04-counter-card" class="f04-counter-card"><div data-hf-id="hf-yeow"><div data-hf-id="hf-4nhi" class="f04-counter-wrap"><span data-hf-id="hf-epyx" id="f04-counter">0</span><span data-hf-id="hf-5mcs" class="f04-suffix">/ 11</span></div><small data-hf-id="hf-ft8m">POLICY GATES PASSED</small></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const f04tl = gsap.timeline({ paused: true });
+    f04tl.fromTo("#f04-world", { scale: .96, opacity: 0 }, { scale: 1, opacity: 1, duration: .55, ease: "power3.out" }, .02);
+    f04tl.fromTo("#f04-title", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: "power3.out" }, .5);
+    f04tl.to("#f04-world", { scale: 1.34, x: 245, y: 22, duration: 1.35, ease: "power3.inOut" }, 2.0);
+    f04tl.fromTo("#f04-focus-buyer", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .4, ease: "power3.out" }, 3.05);
+    f04tl.fromTo("#f04-buyer-chip", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: .38, ease: "power3.out" }, 3.42);
+    f04tl.to("#f04-world", { x: -245, duration: .7, ease: "power3.inOut" }, 5.0);
+    f04tl.set(["#f04-focus-buyer", "#f04-buyer-chip"], { opacity: 0 }, 5.0);
+    f04tl.fromTo("#f04-focus-merchant", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .38, ease: "power3.out" }, 5.55);
+    f04tl.fromTo("#f04-merchant-chip", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .38, ease: "power3.out" }, 5.92);
+    f04tl.to("#f04-world", { scale: 1.24, x: 0, y: -235, duration: 1.0, ease: "power3.inOut" }, 8.2);
+    f04tl.set(["#f04-focus-merchant", "#f04-merchant-chip"], { opacity: 0 }, 8.2);
+    f04tl.fromTo("#f04-focus-life", { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .38, ease: "power3.out" }, 8.78);
+    f04tl.fromTo("#f04-counter-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out" }, 8.55);
+    const f04count = { value: 0 };
+    f04tl.to(f04count, { value: 11, duration: 1.18, ease: "power3.out", onUpdate: () => { document.getElementById("f04-counter").textContent = Math.round(f04count.value); } }, 8.72);
+    f04tl.fromTo("#f04-counter", { scale: .48 }, { scale: 1, duration: 1.18, ease: "power3.out" }, 8.72);
+    f04tl.to({}, { duration: 11.349 }, 0);
+    window.__timelines["04-independent-policy-gates"] = f04tl;
+  </script>
+</template>
